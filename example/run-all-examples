@@ -9,6 +9,7 @@ set -e
 
 
 run() {
+echo "===== RUN ===== $cnt"
 
 E=$(find | grep "example-bin/run-examples")
 
@@ -27,7 +28,7 @@ while true ; do
 
 cnt=$((cnt + 1))
 
-run
+run 2>&1 | tee /tmp/run-all-examples.txt
 
 [ "$cnt" == "$CNT" ] && break
 
