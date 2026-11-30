@@ -1,0 +1,4 @@
+#!/bin/bash
+
+
+while gdb -batch -return-child-result -ex run -ex thread apply all bt "$1"  >/tmp/gdb_crash.txt 2>&1; do :; done; tail -n 60 /tmp/gdb_crash.txt
